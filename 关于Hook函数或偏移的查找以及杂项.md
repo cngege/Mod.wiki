@@ -331,13 +331,16 @@ Minecraft.Windows.exe+21D570
 这个无法特征码定位，只有找到CI的虚表 用虚表定位了  
 调用处位置：Minecraft.Windows.exe+545490  
 
-* ## 空气跳 模块 
-首先搜索空气跳地址  16777473  
-AIRJump   
-然后找查找 大概是第二个Tick记录  
-特征码:`80 BF ? ? ? ? 00 74 ? 80 7B ? ? 74 ? 83 7B`  
-![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/%E7%A9%BA%E6%B0%94%E8%B7%B3%E6%A8%A1%E5%9D%97.png)  
-第一个定位不了特征码  
-从 80 BF开始设计特征码，然后从第三个字节处取出int类型的整数，这就是本地玩家空气跳的偏移  
-不知道这个偏移是否对Mob有效，当然了对ServerPlayer应该没效，所以设计成函数放在localplayer里面  
+* ## 鼠标调用CALL 
+原型： 
+`void(__thiscall* Mouse)(__int64 a1, char mouseButton, char isDown, __int16 mouseX, __int16 mouseY, __int16 relativeMovementX, __int16 relativeMovementY, char a8)`; 
+
+函数获取 
+搜索字节 
+游戏窗口 鼠标按下为1 松开为0，扫描最后大概剩10条，有一条是7FF开头的 
+选中这条，找查找，按下和松开鼠标均有访问，进入汇编，找这条函数开头，分析特征码，该函数就是我们的目标函数 
+1.19.30.04：Minecraft.Windows.exe+307E450  
+特征码： 
+`48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 41 54 41 55 41 56 41 57 48 83 EC ? 44 0F B7 BC 24`  （来自：https://github.com/NRGJobro/Minecraft-DX12-Hook/blob/master/Hooks/Hooks.h） 
+`48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 41 54 41 55 41 56 41 57 48 83 EC ? 44 0F` 
 
