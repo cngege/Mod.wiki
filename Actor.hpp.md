@@ -122,4 +122,40 @@ Win10版 IDA 伪源码
 288指的是 虚表偏移，转10进制 除以8后就是 81 ,也就是说，  
 Actor::getRotation 是Actor的第81个虚表函数  
 
+* ## Actor::isRemoved() 
+//53 48 83 EC ? 80 BA ? ? ? ? 0 48 8B D9 75 ? 48 8B 
+
+内部 this + 偏移 
+这个函数内部过于简单 ，无法找到后用特征码定位，只能找它的调用者  
+通过它的调用者确定这个函数的位置，  
+如果调用者处被优化 也可也获取它的这个偏移，来手动实现这个函数  
+所幸 在服务端IDA中可以看到 调用者还是有很多的  
+比如：Mob::attackAnimation  
+选一个在虚表中能找到的函数，对比调用处代码，  
+就能获取目标函数 或目标函数中的偏移  
+
+
+* ## Actor::getRotationEx 
+这个函数本来在虚表中的，现在被去除了  
+它的返回值是一个vec2* 指针  
+该指针存储在Actor类中的偏移后的某处  
+当前的实现方法是 获取这个偏移，然后手动实现这个函数  
+在服务器IDA可以知道 它的诸多调用者，我们选取了  
+ServerPlayer::respawn  
+这个函数存在于虚表中，可以定位到  
+找到这个函数后 发现它调用 Actor::getRotation的地方被优化内联了  
+这个函数的其实位置开始 偏移9个字节就是 那个我们需要的关键偏移了  
+所以我们把获取这个偏移的代码放在 定位ServerPlayer虚表处  
+
+* ## Actor::getRegionConst  用Actor类获取BlockSource 类 
+这是原版函数但是不在虚表中 获取的是BlockSource*  
+我们通过ida了解  ServerPlayer::normalTick(void)  函数中调用了这个函数，当我们对比两个程序的ida的时候发现 win10版的 ServerPlayer::normalTick(void)  调用  Actor::getRegionConst 函数处被优化了，我们只能在调用处获取到了 Actor 到 BlockSource 的偏移  
+
+Actor::getRegionConst 函数原理是 BlockSource* 在Actor类的某个偏移处  
+我们实现这个函数 我们要寻找到这个偏移  
+
+在 +xxx偏移处tab 查看汇编 我们在 ServerPlayer::normalTick(void) 调用处的汇编语句那里设计特征码，然后拿到偏移  
+以实现 Actor::getRegionConstEx 函数  
+
+
 
