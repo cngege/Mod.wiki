@@ -105,5 +105,46 @@ AIRJump
 从 80 BF开始设计特征码，然后从第三个字节处取出int类型的整数，这就是本地玩家空气跳的偏移  
 不知道这个偏移是否对Mob有效，当然了对ServerPlayer应该没效，所以设计成函数放在localplayer里面  
 
+* ## 抗击退函数(NoKB)
+KB改为 setVelocity  setVelocity是Actor的46号虚表函数，所以不用特征码定位  
+从中提取Speed vec3 的偏移  
+1.19.41版本开始  官方将原本的速度信息存在Actor类中改为 将 速度信息放在一个数据块中  
+然后将这个数据块的指针放在Actor类中  
+HitBox Pos 亦是同理  
+从setVelocity中可以得到偏移值X，Actor偏移X后得到一个指针，该指针的值指向的是无法写入的坐标 Px1 ,Py1,Pz1,Px2,Py2,Pz2,Speedx,Speedy,Speedz  
+所以指针指向的值要往后加24字节才是速度 Vec3  
+
+* ## 锁定疾跑 和 行走 
+在内存中某个指针A处，第一个字节存储着疾跑键是否按下的状态  
+没有按下:0 按下1 (没有打开背包或暂停页时)  
+这个指针后间隔两个 00 00 字节处 也就是A+2偏移处  
+这个字节存储着是否正在前进，锁定为1 则是前进（没有打开背包和暂停页）  
+如果   
+没有走路 但按下疾跑键 : 01 00 00 00 : int 1  
+疾跑前进中并按着疾跑键: 01 00 00 01 int : 16777217  
+前进但没有疾跑、疾跑中但没有按下疾跑键: 00 00 00 01 : int 16777216  
+因此 我们要找到这个指针，  
+那么 在不同的状态搜索 四字节 int类型对应的值即可。  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/%E9%94%81%E5%AE%9A%E7%96%BE%E8%B7%91%E5%92%8C%E8%A1%8C%E8%B5%B0.png)  
+Minecraft.Windows.exe+1351490  
+特征码 `1.19.51.01：48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F B6 41`  
+Hook这个特征码函数 且获取这个特征码0F B6 41之后的一个字节 (5C)  
+在Hook中 执行原函数前 将 rcx+5C 的字节值改为1则能锁定疾跑  
+如何找到这个特征码函数：  
+首先按照上面的方法找到该关键指针（将类型从4字节改为字节）  
+找访问，找到关闭背包时持续，打开背包时停止的那个的tick。定位汇编码，  
+则这个汇编所在的函数就是我们要找的函数  
+
+* ## Player::getSupplies((Player *)this);
+用Player类获取 PlayerInventory 类  
+同样调用处在 ServerPlayer::normalTick(void) 函数中  
+调用 Actor::getRegionConst 的下面一点 大概139行代码处  
+
+对比后发现 又被优化了   
+v26 = *(_QWORD *)(a1 + 3512); 就等于 Supplies = Player::getSupplies((Player *)this);  
+我们就是要获取这个 3512  
+找到的特征码 ：`48 8B 96 ? ? ? ? 44 38 B2` 该特征码可以找到我们目标偏移 但不是ServerPlayer::normalTick函数中  
+
+
 
 * ## END
