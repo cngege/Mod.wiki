@@ -104,3 +104,22 @@ Win10版 IDA 伪源码
 对比后可以找到这个函数位置  
 找到这个调用位置，从这里找特征码  
 
+* ## Actor::getRotation 
+直接找虚表找不到  
+首先找到BDS ida中的这个函数，内部很简单  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/Actor_getRotation1.png)  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/Actor_getRotation2.png)  
+（同时记下它的汇编代码）  
+可以直接 它获取的vec2_t 变量就在Actor指针偏移 312 字节处  
+在同版本win10上，我们用本地玩家指针  
+加上上述偏移（注意进制转换 312是十进制，在CE中偏移要16进制）  
+可以得到相连的两组 vec2_t 指针  
+取第一个数，找访问  
+然后找调用最多的那个，就是目标函数（如果不确定可以对比函数的汇编代码）  
+找到这个函数后断点找调用  
+可以看到：call qword ptr [rax+00000288]  
+大胆猜测 rax就是Actor，其实看上一条就可以确定 rax就是准备调用函数的this  
+288指的是 虚表偏移，转10进制 除以8后就是 81 ,也就是说，  
+Actor::getRotation 是Actor的第81个虚表函数  
+
+
