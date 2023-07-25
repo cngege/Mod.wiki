@@ -14,3 +14,8 @@
 有这个+112 和 +120 的是Level的函数  
 然后取特征码即可  
 
+* ## Level::tick 
+首先从 Level虚表中可以知道 该函数在虚表中的位置为101 
+然后用Actor::getLevel() 获取 level实例 再获取Level虚表 便能获取该函数的地址了 
+然后记录特征码 
+从虚表获取函数地址可以用 Utils::GetVTFPtr 方法 
