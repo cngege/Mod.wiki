@@ -75,4 +75,26 @@ ServerPlayer::checkFallDamage
 ServerPlayer::normalTick  
 BDS中地址较小的是前者  
 
+* ## 设置玩家人称视角 Perspective (第n人称视角)
+（其实并不是设置, 此函数的第二个参数的传入值直接影响客户端玩家显示）  
+`void __fastcall sub_141211260(__int64 a1, int a2) `  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/%E8%AE%BE%E7%BD%AE%E7%8E%A9%E5%AE%B6%E4%BA%BA%E7%A7%B0%E8%A7%86%E8%A7%92Perspective1.png)  
+
+A1 未知  
+A2 int 0-2  
+(1.19.30.04:Minecraft.Windows.exe+1211260 )  
+寻找：  
+先游戏中的玩家人称视角顺序，依次搜0 、1 、2  
+只有一个有效结果  
+找改写  
+修改视角后 只有一条  
+反汇编，则该函数即是目标函数，  
+找改写无法将功能放到程序里面  
+要找调用  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/%E8%AE%BE%E7%BD%AE%E7%8E%A9%E5%AE%B6%E4%BA%BA%E7%A7%B0%E8%A7%86%E8%A7%92Perspective2.png)  
+Hook这个调用的TICK函数  
+我手动的根据需要，去给他返回0-2，以修改玩家视角  
+
+
+
 * ## END
