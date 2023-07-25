@@ -1,3 +1,38 @@
+* ## LocalPlayer虚表
+RemotePlayer::RemotePlayer  
+首先按上面的方法找到Player::Player  
+如果玩家虚表定位的特征码可用的话，可直接特征码定位，然后往上找到函数开头  
+ 
+
+找到Player::Player 函数执行结尾ret  
+到游戏主界面  
+断点，（不是断点后跟踪，断点后跟踪会跑到ServerPlayer 构造函数里面去）  
+进入本地存档  
+断点触发后 点击运行  
+第二次触发后 步过 即可找到调用处 即LocalPlayer::LocalPlayer  
+往上找到这个函数开头  
+Hook验证后即可发现第一个参数就是本地玩家指针   
+这个函数即是 LocalPlayer构造函数  
+可能的特征码：`40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ?  48 8B 05 ? ? ? ? 48 33 C4 48 89 85 ? ? ? ? 4C 89 4D ? 4C 89 45 ? 48 8B DA`  
+第二种方法  
+找到Player::Player后 断点找调用  
+然后进入一个没有人的服务器，  
+断点只会触发一次，那就是LocalPlayer::LocalPlayer触发  
+ 
+
+按照第二种方法，断点后 进入已经有一个玩家的服务器  
+第一次触发的是LocalPlayer  
+点击运行  
+第二次断点触发后  
+直接点击调式工具栏的 “走出”  
+即可进入到调用者函数  
+即RemotePlayer::RemotePlayer   
+
+对照idapro 即可找到虚表赋值   
+可能的特征码：`48 8D 05 ? ? ? ? 48 89 06 48 8D 8E ? ? ? ? 48 8B 86 ? ? ? ? 4C 8B 80 ? ? ? ? 48 8B D6`  
+
+
+
 * ## Player::teleportTo 
  > `null`
 
