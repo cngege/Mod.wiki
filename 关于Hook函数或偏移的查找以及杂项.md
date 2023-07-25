@@ -217,3 +217,60 @@ public: void __cdecl Dimension::forEachPlayer(class std::function<bool __cdecl(c
 由饥饿值 找改写，跳跃自然消耗，选只有一个的第一个  
 （还有其他属性调用这个函数）  
 
+* ## Player / Mob / Actor 虚表
+**以及还有 ServerPlayer 虚表**  
+首先按照上面的方法找到  Player::setPlayerGameType 函数位置  
+然后退出地图到主界面  
+硬件断点（这里设置5000 可以视情况再少一点）找调用  
+ 
+
+调用者既是（可以比对BDS的伪源码得知）Player::Player  
+大概在伪源码 206 行左右找到 Player 虚表赋值  
+由此找到 Player虚表  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/PlayerMobActor%E8%99%9A%E8%A1%A81.png)  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/PlayerMobActor%E8%99%9A%E8%A1%A82.png)  
+在Player虚表赋值的上一行既是 Mob::Mob 构造函数 进入  
+在函数的开头即可看到虚表赋值 既是Mob的虚表找到  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/PlayerMobActor%E8%99%9A%E8%A1%A83.png)  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/PlayerMobActor%E8%99%9A%E8%A1%A84.png)  
+在Mob虚表赋值的上一行 既是Actor::Actor 构造函数  
+进入 往下 91行左右 大概能找到 Actor的虚表赋值  
+由此 Actor的虚表找到  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/PlayerMobActor%E8%99%9A%E8%A1%A85.png)  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/PlayerMobActor%E8%99%9A%E8%A1%A86.png)  
+**ServerPlayer 虚表**  
+进本地存档  
+找到Player构造函数结尾  
+断点找调用  
+找另外一个玩家进这个房间，触发断点  
+比对BDS伪源码，可以大致确定  
+调用者就是  ServerPlayer::ServerPlayer 构造函数  
+在大概 在源码 94 行左右 有ServerPlayer的虚函数地址赋值  
+
+* ## isKeyDown 
+非Hook 
+特征码：`4C 8D 05 ? ? ? ? 89 54 24 ? 88 4C 24`   
+获取方法，进行游戏背包页面，仅在Minecraft.Windows.exe 中搜索  
+字节搜索 长按F搜索1  放开搜索0  
+最后得到一个值  
+找修改 则看到一个函数  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/isKeyDown.png)  
+这里 [r8+rax*4],edx 是关键信息，可以知道rax是是按键键值  
+R8 则是怎么键值表的开始，关键找到r8的地址  
+上面lea这条函数，可根据这条函数计算 从下一条也就是 1B6B0E 往后偏移 42F7422 即键值表  
+
+* ## KeyUpdate 
+特征码：`48 83 EC ? 0F B6 C1 4C 8D 05 ? ? ? ? 89 54 24`  
+获取方法：  
+和上面 isKeyDown 一样，这个即是上面特征码所在的函数  
+__int64 __fastcall sub_1401B6B00(__int64 a1, int a2)  
+A1 is key  
+A2 is 是否按下  int 1 按下   int  0 松开  
+  
+
+由KeyUpdate 找到MouseUpdate 
+首先定位到KeyUpdate 断点找调用 100个就行，找到调用处，注意它调用处的位置  
+找到其调用者开头，断点跟踪，看看它的运行轨迹，（这时没有按下按键他也触发了）  
+看看它是哪里跳过了call keyUpdate的代码，比如在300调用KeyUpdate，但它运行到 250 就jmp到了400，那就看看250处的代码，在后面一行再断点跟踪，这次发现只要鼠标悬浮在游戏窗口就触发了，然后看它是哪里触发了call，这个call就是调用MouseUpdate   
+
+
