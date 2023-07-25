@@ -66,3 +66,41 @@ __int64 __fastcall Actor::getHealth(Actor *this)
 ![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/Actor_getHealth4.png)  
 
 
+* ## isPlayer实现方法
+只有Actor 和 Player类有这个方法  
+Actor定义 返回false  
+Player重写覆盖返回true  
+所有从Player继承的类 调用这个方法都返回类  
+Mob继承Actor 所以返回false  
+
+分别分析出 Actor和Player的 虚表文件  
+分别搜索Actor::isPlayer 和 Player::isPlayer  
+1.19.30.04:  
+Player::isPlayer 0x00085770  
+Actor::isPlayer   0x00087520  
+选择一个虚表文件  
+比如Actor  
+从上往下 搜索 0x00087520，（如果选择的是Player虚表文件，则搜索0x00085770）  
+比如找到的是第19号虚表函数，然后看看另一个虚表文件的相同序号的虚表函数的地址  
+是否是另一个isPlayer的地址，比如0x00085770，那表示这个编号的虚表函数就是isPlayer  
+对应的虚表函数  
+如果不是，则接着往下找  
+正常该函数应该在69号虚函数左右  
+
+* ## 找Actor::isSneking 方法
+首先找到 GameMode::useItemOn 函数  
+GameMode 虚表的第 12 个函数  
+这个函数位置 可以用vs断点或者插件打印出来  
+1.19.30.04：Minecraft.Windows.exe+18B4170 （Actor::isSneking调用位置18B488C）  
+
+后面版本的 Actor::isSneaking 在 GameMode::useItemOn 中被优化掉了  
+但是实现方法很简单 调用了 Actor 的第一个虚函数 bool __cdecl Actor::getStatusFlag(enum ActorFlags)  
+传入的 actorFlags 为1  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/%E6%89%BEActor_isSneking%E6%96%B9%E6%B3%951.png)  
+BDS GameMode::useItemOn() 伪代码中  目标函数大概位置  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/%E6%89%BEActor_isSneking%E6%96%B9%E6%B3%952.png)  
+Win10版 IDA 伪源码  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/%E6%89%BEActor_isSneking%E6%96%B9%E6%B3%953.png)  
+对比后可以找到这个函数位置  
+找到这个调用位置，从这里找特征码  
+
