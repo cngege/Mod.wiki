@@ -95,6 +95,15 @@ A2 int 0-2
 Hook这个调用的TICK函数  
 我手动的根据需要，去给他返回0-2，以修改玩家视角  
 
+* ## 空气跳 模块 
+首先搜索空气跳地址  16777473  
+AIRJump   
+然后找查找 大概是第二个Tick记录  
+特征码:`80 BF ? ? ? ? 00 74 ? 80 7B ? ? 74 ? 83 7B`  
+![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/%E7%A9%BA%E6%B0%94%E8%B7%B3%E6%A8%A1%E5%9D%97.png)  
+第一个定位不了特征码  
+从 80 BF开始设计特征码，然后从第三个字节处取出int类型的整数，这就是本地玩家空气跳的偏移  
+不知道这个偏移是否对Mob有效，当然了对ServerPlayer应该没效，所以设计成函数放在localplayer里面  
 
 
 * ## END
