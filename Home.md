@@ -15,8 +15,8 @@
   - 部分函数的查找（比如虚表），需要用到几个工具,见链接，使用方法见后面说明
 
 🛠️**工具**
-  - cvdump.exe (网盘,密码0000)[https://disk.ningsuan.com.cn/#s/9hDVLzvA]
-  - MCBDS插件开发助手.exe (网盘,密码0000)[https://disk.ningsuan.com.cn/#s/9hDWqrew]
+  - cvdump.exe [网盘,密码0000](https://disk.ningsuan.com.cn/#s/9hDVLzvA)
+  - MCBDS插件开发助手.exe [网盘,密码0000](https://disk.ningsuan.com.cn/#s/9hDWqrew)
   - MCWin10VptrFromBDS  (先下载编译,暂不提供文件 [[https://github.com/cngege/MCWin10VptrFromBDS]])
 
 🧵**工具的使用方法**
