@@ -1,5 +1,5 @@
 🔧**DLL加载失败/崩溃，Bug修复方法**
-  1. 首先加载DLL，通过日子、附加调试的方法，判断问题
+  1. 首先加载DLL，通过日志、附加调试的方法，判断问题
   2. 看看是特征码失效了？
   3. 还是偏移的获取失效了。
   4. 还是其他的比如虚表函数有所变化
@@ -15,8 +15,8 @@
   - 部分函数的查找（比如虚表），需要用到几个工具,见链接，使用方法见后面说明
 
 🛠️**工具**
-  - cvdump.exe
-  - MCBDS插件开发助手.exe
+  - cvdump.exe (网盘,密码0000)[https://disk.ningsuan.com.cn/#s/9hDVLzvA]
+  - MCBDS插件开发助手.exe (网盘,密码0000)[https://disk.ningsuan.com.cn/#s/9hDWqrew]
   - MCWin10VptrFromBDS  (先下载编译,暂不提供文件 [[https://github.com/cngege/MCWin10VptrFromBDS]])
 
 🧵**工具的使用方法**
