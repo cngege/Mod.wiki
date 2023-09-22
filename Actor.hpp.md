@@ -69,7 +69,13 @@ __int64 __fastcall Actor::getHealth(Actor *this)
     ![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/Actor_getHealth2.png)  
     ![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/Actor_getHealth3.png)  
     ![](https://github.com/cngege/cngege.github.io/blob/master/raw/Mod/img/Actor_getHealth4.png)  
-
+  - 新版本看这里：
+    - 1.20.30.02版本发现有变了
+    - 在Player::respawn,函数里面的获取血量方法变成了 XXX((INT64)this + 8);
+    - 很明显 这里的函数就是 ActorCollision::getHealth， 因为this+8就是ActorCollision
+    - 所以只要用特征码定位到这个函数就可以了
+    - 而且，在Player::respawn里面有很多处调用这个方法，（三处）
+    - 这样获取三个特征码相互补充
 
 * ## Actor::isPlayer实现方法
   🙌**info**   
