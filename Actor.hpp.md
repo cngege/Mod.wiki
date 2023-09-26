@@ -173,5 +173,13 @@ __int64 __fastcall Actor::getHealth(Actor *this)
     - 在 +xxx偏移处tab 查看汇编 我们在 ServerPlayer::normalTick(void) 调用处的汇编语句那里设计特征码，然后拿到偏移  
     - 以实现 Actor::getRegionConstEx 函数  
 
-
+* ## Actor::getOrCreateUniqueID
+  🍳**非虚表函数,怎么找**
+    - 搜索：" Player: %s has the following standing: %d \n"
+    - 全局只有一处出现，出现这个字符串的地方上面有 Actor::getOrCreateUniqueID的调用
+    - 为什么要搜索这个字符串
+    - 用BDS的源码，搜索Actor::getOrCreateUniqueID，会发现有一处，在开头调用了Actor::getOrCreateUniqueID
+    - 而在下面出现了这个字符串，搜索发现全局只有一处出现了这个字符串
+    - 按照特殊标志搜索的原理
+    - 在 客户端源码中搜索这个字符串，全局也只有一处出现了这个字符串，有理由相信这两处地方在同一个函数内
 
