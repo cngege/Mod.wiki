@@ -38,6 +38,78 @@ jmp后
 ![](https://cngege.github.io/raw/Mod/img/ClientInstance_Tick1.png)
 ![](https://cngege.github.io/raw/Mod/img/ClientInstance_Tick2.png)
 
+已知版本偏移：19  
+偏移处特征码：//48 8B 02 4C 8B C2 48 8B 51 ? 49 8B C8 48 8B 80 ? ? ? ? 48 +16  
+> 关于这个特征码是怎么来的，  
+> 先讲一下 tick调用的汇编中的流程  
+> 一般来说，虚表函数的调用者在调用时使用 this 变为 虚表指针， 然后加偏移 X 定位到虚表函数  
+> 但这个Tick比较特殊，通过断点可以找到Tick的调用处  
+
+
+> 但我们在调用处下断点可以发现，它并没跑到这个tick位置  
+> 所以这个调用处的函数，并不是某个单一功能的函数，而是共享函数（多个不同的函数共享一套代码）  
+
+调用处代码：
+```
+Minecraft.Windows.exe+2803E0 - 48 89 5C 24 08        - mov [rsp+08],rbx
+Minecraft.Windows.exe+2803E5 - 57                    - push rdi
+Minecraft.Windows.exe+2803E6 - 48 83 EC 30           - sub rsp,30
+Minecraft.Windows.exe+2803EA - 48 8B FA              - mov rdi,rdx
+Minecraft.Windows.exe+2803ED - 48 89 54 24 20        - mov [rsp+20],rdx
+Minecraft.Windows.exe+2803F2 - 48 8B 99 D0090000     - mov rbx,[rcx+000009D0]
+Minecraft.Windows.exe+2803F9 - 48 8B 1B              - mov rbx,[rbx]
+Minecraft.Windows.exe+2803FC - 80 7B 19 00           - cmp byte ptr [rbx+19],00
+Minecraft.Windows.exe+280400 - 75 73                 - jne Minecraft.Windows.exe+280475
+Minecraft.Windows.exe+280402 - 48 8B 4F 38           - mov rcx,[rdi+38]
+Minecraft.Windows.exe+280406 - 48 85 C9              - test rcx,rcx
+Minecraft.Windows.exe+280409 - 0F84 95000000         - je Minecraft.Windows.exe+2804A4
+Minecraft.Windows.exe+28040F - 48 8B 01              - mov rax,[rcx]
+Minecraft.Windows.exe+280412 - 48 8B 53 28           - mov rdx,[rbx+28]
+Minecraft.Windows.exe+280416 - 48 8B 40 10           - mov rax,[rax+10]
+Minecraft.Windows.exe+28041A - FF 15 20683D04        - call qword ptr [Minecraft.Windows.exe+4656C40]
+Minecraft.Windows.exe+280420 - 48 8B 43 10           - mov rax,[rbx+10]
+// 最后一个call 就是需求跳转
+```
+> 这个调用者函数函数 在进入call（并不是某个固定call）后 会更具参数 jmp到不同的位置 然后在这个位置（tick的虚表偏移就在这个位置） 再次jmp跳到目标代码  
+
+偏移处代码： 
+```
+Minecraft.Windows.exe+2C3720 - 48 8B 02              - mov rax,[rdx]
+Minecraft.Windows.exe+2C3723 - 4C 8B C2              - mov r8,rdx
+Minecraft.Windows.exe+2C3726 - 48 8B 51 08           - mov rdx,[rcx+08]
+Minecraft.Windows.exe+2C372A - 49 8B C8              - mov rcx,r8
+Minecraft.Windows.exe+2C372D - 48 8B 80 98000000     - mov rax,[rax+00000098]
+Minecraft.Windows.exe+2C3734 - 48 FF 25 05353904     - jmp qword ptr [Minecraft.Windows.exe+4656C40]
+Minecraft.Windows.exe+2C373B - CC                    - int 3 
+Minecraft.Windows.exe+2C373C - CC                    - int 3 
+Minecraft.Windows.exe+2C373D - CC                    - int 3 
+// mov rax,[rax+00000098] 98 就是tick的虚表偏移 /8 十进制就是 19
+```
+
+**为了 好区分我们把三处代码称为 调用处, 偏移处，原函数处 。**  
+**为了后面在tick函数特征码失效后依旧能够 定位了这个tick**  
+**我们在这三处制作特征码互补**  
+
+* 调用处 1.20.31：48 8B 01 48 8B 53 ? 48 8B 40 ? FF // FF 就是call的开头
+* 偏移处 1.20.31：48 8B 02 4C 8B C2 48 8B 51 ? 49 8B C8 48 8B 80 ? ? ? ? 48 //+16
+* 原函数处 1.20.31：48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B 05 ? ? ? ? 48 33 C4 48 89 44 24 ? 48 8B DA 48 8B F9 0F 57 C0 0F 11 44 24 ? 0F
+
+> 问题是怎么找到偏移处 因为虚表偏移在偏移处
+
+1. 我们看上面偏移处的代码
+1. 从后往前看 mov rax,[rax+00000098]
+1. 赋值后的rax 肯定就是 函数的地址了
+1. 赋值前的就是 虚表指针了
+1. 我们往上看 谁把值赋给rax
+1. 第一行 mov rax,[rdx]
+1. rdx的值 = rax = CI虚表指针
+1. 所以我们知道 rdx = CI
+1. 也就是调用处 call前的rdx就是CI ，假如我们已知CI地址就是123456
+1. 我们看调用处 从后往前找
+1. 在rdx赋值后 call调用前，也就是15行，或者16行
+1. 断点条件跟踪：启动条件：RDX == 0x123456
+1. 断点触发后我们就能找到了 偏移处了
+
 ***
 
 ### 鼠标/光标
