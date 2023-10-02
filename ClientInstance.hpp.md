@@ -197,4 +197,185 @@ Minecraft.Windows.exe+244258 - C3                    - ret
 > 边转动视角 边往下滑，直到找到第一个看似矩阵的地方，就是了  
 > 还有个特点就是，往下滑又能看到一个矩阵，而这个矩阵下面就是存储鼠标位置信息的地方  
 
+***
+
+### ClientInstance::GetTopScreenName
+**结构: `(int)(ClientInstance*,std::string*)`**  
+`1.20.31`中的虚表位置: 141
+> 怎么找到这个函数：  
+以下是该函数的伪源码，从中搜索特征（其中` + 944) + 150000000i64 < `只出现一处，` ) + 150000000i64 < `出现两处） 
+
+```c
+//GetTopScreenName
+//----- (000000014138AF40) ----------------------------------------------------
+int __fastcall sub_14138AF40(__int64 a1, __int64 a2)
+{
+  __int64 perf_frequency; // rbx
+  __int64 perf_counter; // rax
+  __int64 v6; // rcx
+  __int64 v7; // rax
+  double v8; // xmm0_8
+  _OWORD *v9; // rbx
+  float v10; // xmm1_4
+  __int64 v11; // rax
+  _QWORD *v12; // r12
+  volatile signed __int32 *v13; // r13
+  __int64 v14; // rdi
+  __int64 v15; // rbp
+  __int64 v16; // rcx
+  float v17; // xmm0_4
+  __int64 v18; // rax
+  _OWORD *v19; // rcx
+  __int64 v20; // rax
+  __int64 v21; // rbx
+  __int64 v22; // rax
+  __int64 v23; // rdi
+  _QWORD *v24; // r14
+  _QWORD *i; // rbx
+  __int64 v26; // r8
+  char v27; // al
+  _BYTE *v28; // rax
+  bool v29; // cl
+  bool v30; // al
+  __int64 v31; // rbx
+  __int64 v34[4]; // [rsp+38h] [rbp-80h] BYREF
+  char v35; // [rsp+58h] [rbp-60h]
+  __int64 v36; // [rsp+60h] [rbp-58h]
+
+  v34[0] = 7i64;
+  v34[1] = (__int64)&off_14515E6E8;
+  v34[3] = 0i64;
+  v34[2] = 0i64;
+  perf_frequency = _Query_perf_frequency();
+  perf_counter = _Query_perf_counter();
+  if ( perf_frequency == 10000000 )
+  {
+    v7 = 100 * perf_counter;
+  }
+  else
+  {
+    v6 = 1000000000 * (perf_counter / perf_frequency);
+    v7 = v6 + 1000000000 * (perf_counter % perf_frequency) / perf_frequency;
+  }
+  v35 = 1;
+  v36 = v7;
+  v8 = sub_14014C4F0(v6);
+  v9 = (_OWORD *)(a1 + 2680);
+  v10 = v8 - *(double *)(a1 + 2672);
+  sub_140885E00(a1 + 2680, v10);
+  *(double *)(a1 + 2672) = v8;
+  v11 = *(_QWORD *)(a2 + 64);
+  if ( v11 )
+    _InterlockedIncrement((volatile signed __int32 *)(v11 + 8));
+  v12 = *(_QWORD **)(a2 + 56);
+  v13 = *(volatile signed __int32 **)(a2 + 64);
+  if ( v12 )
+  {
+    v14 = *(_QWORD *)(a1 + 488);
+    v15 = *(_QWORD *)(a1 + 496);
+    if ( v14 != v15 )
+    {
+      do
+      {
+        sub_140AB9BA0((__int64 *)(v14 + 8));
+        v14 += 32i64;
+      }
+      while ( v14 != v15 );
+      *(_QWORD *)(a1 + 496) = *(_QWORD *)(a1 + 488);
+    }
+    *(_DWORD *)(a2 + 132) = *(_DWORD *)(a1 + 1508);
+    *(_DWORD *)(a2 + 136) = *(_DWORD *)(a1 + 1512);
+    *(_DWORD *)(a2 + 140) = *(_DWORD *)(a1 + 1516);
+    *(_DWORD *)(a2 + 120) = *(_DWORD *)(a1 + 1520);
+    *(_DWORD *)(a2 + 124) = *(_DWORD *)(a1 + 1524);
+    *(_DWORD *)(a2 + 128) = *(_DWORD *)(a1 + 1528);
+    *(_OWORD *)(a2 + 144) = xmmword_1455072D8;
+    *(_QWORD *)(a2 + 160) = qword_1455072E8;
+    v16 = *(_QWORD *)(a1 + 440);
+    if ( v16 < 0 )
+    {
+      v18 = *(_QWORD *)(a1 + 440) & 1i64 | ((unsigned __int64)v16 >> 1);
+      v17 = (float)(int)v18 + (float)(int)v18;
+    }
+    else
+    {
+      v17 = (float)(int)v16;
+    }
+    *(float *)(a2 + 8) = v17;
+    v19 = (_OWORD *)(a2 + 176);
+    v20 = 3i64;
+    do
+    {
+      *v19 = *v9;
+      v19[1] = v9[1];
+      v19[2] = v9[2];
+      v19[3] = v9[3];
+      v19[4] = v9[4];
+      v19[5] = v9[5];
+      v19[6] = v9[6];
+      v19 += 8;
+      *(v19 - 1) = v9[7];
+      v9 += 8;
+      --v20;
+    }
+    while ( v20 );
+    *v19 = *v9;
+    v19[1] = v9[1];
+    v19[2] = v9[2];
+    v19[3] = v9[3];
+    v19[4] = v9[4];
+    v19[5] = v9[5];
+    *((_QWORD *)v19 + 12) = *((_QWORD *)v9 + 12);
+    *(_QWORD *)(a2 + 16) = a1 + 488;
+    v21 = _Query_perf_frequency();
+    v22 = _Query_perf_counter();
+    if ( v21 == 10000000 )
+      v23 = 100 * v22;
+    else
+      v23 = 1000000000 * (v22 % v21) / v21 + 1000000000 * (v22 / v21);
+    v24 = *(_QWORD **)(a1 + 432);
+    for ( i = (_QWORD *)*v24; i != v24; i = (_QWORD *)*i )
+    {
+      v26 = i[8];
+      if ( v26 )
+      {
+        v27 = *(_BYTE *)(v26 + 936);
+        if ( v27 )
+        {
+          if ( v27 == 1 )
+            goto LABEL_24;
+        }
+        else if ( *(_QWORD *)(v26 + 944) + 150000000i64 < v23 )
+        {
+          *(_BYTE *)(v26 + 936) = 1;
+LABEL_24:
+          *(_WORD *)(a2 + 173) = 257;
+          *(_BYTE *)(a2 + 172) = 1;
+          v28 = (_BYTE *)(v26 + 986);
+          v29 = *(_BYTE *)(v26 + 985) || *v28;
+          *(_BYTE *)(a2 + 173) = v29;
+          *(_BYTE *)(a2 + 174) = v29;
+          v30 = *(_BYTE *)(v26 + 985) || *(_BYTE *)(v26 + 987) || *v28;
+          *(_BYTE *)(a2 + 174) = v30;
+          sub_1407F31B0(v12, (float *)a2, (__int64 **)v26, 0);
+        }
+      }
+    }
+    v31 = *(_QWORD *)(*(_QWORD *)(a2 + 40) + 24i64);
+    *(_BYTE *)(v31 + 120) = 1;
+    sub_1413A1C90(
+      (_QWORD *)(v31 + 64),
+      *(_QWORD *)(*(_QWORD *)(v31 + 72)
+                + 8 * ((*(_QWORD *)(v31 + 88) + *(_QWORD *)(v31 + 96) - 1i64) & (*(_QWORD *)(v31 + 80) - 1i64))));
+    *(_BYTE *)(v31 + 120) = 1;
+    if ( *(_BYTE *)(v31 + 112) && (unsigned __int64)(*(_QWORD *)(v31 + 96) - 1i64) <= *(_QWORD *)(v31 + 104) )
+      *(_BYTE *)(v31 + 112) = 0;
+    if ( (*(_QWORD *)(v31 + 96))-- == 1i64 )
+      *(_QWORD *)(v31 + 88) = 0i64;
+  }
+  if ( v13 )
+    sub_1400CF9E0(v13);
+  return sub_14229FE90(v34);
+}
+```
 
