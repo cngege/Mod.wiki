@@ -151,6 +151,37 @@ Hook这个特征码函数 且获取这个特征码0F B6 41之后的一个字节 
  - `__int64 __fastcall sub_141C45E20(__int64** a1,_DWORD* a2,__int64* a3,__int64 a4,__int64 a5,__int64 a6,__int64 a7,__int64 a8,__int64 a9,__int64 a10,__int64 a11)`
  - hook后在调用原函数前 将a4 + 0x20 的指针传入 模块
 
+在 1.20.71+版本 符合 “取打不打开背包均访问的汇编语句” 只有一个函数  
+该函数代码原型为：  
+```
+Minecraft.Windows.exe+803A20 - movzx eax,byte ptr [rdx]
+Minecraft.Windows.exe+803A23 - mov [rcx],al
+Minecraft.Windows.exe+803A25 - movzx eax,byte ptr [rdx+01]
+Minecraft.Windows.exe+803A29 - mov [rcx+01],al
+Minecraft.Windows.exe+803A2C - movzx eax,byte ptr [rdx+02]
+Minecraft.Windows.exe+803A30 - mov [rcx+02],al
+Minecraft.Windows.exe+803A33 - movzx eax,byte ptr [rdx+03]
+Minecraft.Windows.exe+803A37 - mov [rcx+03],al
+Minecraft.Windows.exe+803A3A - movzx eax,byte ptr [rdx+04]
+Minecraft.Windows.exe+803A3E - mov [rcx+04],al
+Minecraft.Windows.exe+803A41 - movzx eax,byte ptr [rdx+05]
+Minecraft.Windows.exe+803A45 - mov [rcx+05],al
+Minecraft.Windows.exe+803A48 - movzx eax,byte ptr [rdx+06]
+Minecraft.Windows.exe+803A4C - mov [rcx+06],al
+Minecraft.Windows.exe+803A4F - movzx eax,byte ptr [rdx+07]
+Minecraft.Windows.exe+803A53 - mov [rcx+07],al
+Minecraft.Windows.exe+803A56 - movzx eax,byte ptr [rdx+08]
+Minecraft.Windows.exe+803A5A - mov [rcx+08],al
+Minecraft.Windows.exe+803A5D - movzx eax,byte ptr [rdx+09]
+Minecraft.Windows.exe+803A61 - mov [rcx+09],al
+Minecraft.Windows.exe+803A64 - movzx eax,byte ptr [rdx+0A]
+...
+```
+反汇编函数结构：__int64 __fastcall sub_140803A20(__int64 a1, __int64 a2)  return a1  
+特征码：（1.20.71）0F B6 ? 88 ? 0F B6 42 01 88 41 01 0F
+第二个参数即是关键结构
+
+
 * ## Player::getSupplies((Player *)this);
 用Player类获取 PlayerInventory 类  
 同样调用处在 ServerPlayer::normalTick(void) 函数中  
