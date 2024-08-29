@@ -1,3 +1,21 @@
+* ## ClientInstance::init 和 ClientInstance 虚表指针
+  🍥**关于和获取**：
+    - 在ida中按Shift+F12 打开字符串列表页面
+    - Ctrl+F搜索 `A client task group` 有一条结果后双击
+    - 会定位到 `aAClientTaskGro db 'A client task group',0` 这样一条数据， 鼠标选中前面的aAClientTaskGro 按下x 
+    - 会弹出引用处列表（如图） 双击
+    - 进入后所在的函数便是 ClientInstance::init 可按下F5查看伪代码 F5进入
+    - 鼠标选中开头的函数名 按下x 如图 选第二个有offset的
+    - 如图就能看到 ClientInstance的虚表了，网上第三个左右就能看到 ClientInstance的虚表指针了
+
+
+![图片](https://github.com/user-attachments/assets/894d5325-9289-4c89-84ad-1e849a121d6f)
+![图片](https://github.com/user-attachments/assets/868959e3-88fa-42d8-9b6a-2cff4deaef10)
+![图片](https://github.com/user-attachments/assets/9fa9f372-5e83-4113-b46c-9fff0644b9d9)
+
+
+***  
+
 * ## 从LocalPlayer获取ClientInstance 
   🍳**关于和获取**：
     - 从安卓ida伪源码 LocalPlayer::getClientInstance 可以知道  
