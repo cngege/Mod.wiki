@@ -409,6 +409,73 @@ LABEL_30:
   return sub_1426E73B0(v38);
 }
 ```
+`1.21.30` 开始源代码有所变化：  
+```c
+__int64 __fastcall ClientInstance::getTopScreenName(__int64 a1, __int64 a2)
+{
+  volatile signed __int32 *v4; // rdi
+  __int64 *v5; // r14
+  __int64 *v6; // rax
+  __int64 v7; // rcx
+  __int64 v8; // rax
+  volatile signed __int32 *v9; // rax
+  volatile signed __int32 *v10; // rcx
+  volatile signed __int32 *v11; // rcx
+  __int64 v13; // [rsp+28h] [rbp-50h] BYREF
+  volatile signed __int32 *v14; // [rsp+30h] [rbp-48h]
+  __int64 v15; // [rsp+38h] [rbp-40h] BYREF
+  volatile signed __int32 *v16; // [rsp+40h] [rbp-38h]
+  __int64 v17; // [rsp+48h] [rbp-30h] BYREF
+  volatile signed __int32 *v18; // [rsp+50h] [rbp-28h]
+  __int64 v19; // [rsp+58h] [rbp-20h]
+  volatile signed __int32 *v20; // [rsp+60h] [rbp-18h]
+
+  v4 = 0LL;
+  v5 = (__int64 *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a1 + 2016LL))(a1, &v15);
+  v6 = (__int64 *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a1 + 2040LL))(a1, &v13);
+  v7 = v6[1];
+  if ( v7 )
+    _InterlockedIncrement((volatile signed __int32 *)(v7 + 8));
+  v17 = *v6;
+  v18 = (volatile signed __int32 *)v6[1];
+  v8 = v5[1];
+  if ( v8 )
+    _InterlockedIncrement((volatile signed __int32 *)(v8 + 8));
+  v19 = *v5;
+  v20 = (volatile signed __int32 *)v5[1];
+  sub_1402381A0(&v17, a2);
+  if ( v20 )
+    sub_1400E5EB0(v20);
+  if ( v18 )
+    sub_1400E5EB0(v18);
+  v13 = 0LL;
+  v9 = v14;
+  v10 = 0LL;
+  v14 = 0LL;
+  if ( v9 )
+  {
+    sub_1400E5EB0(v9);
+    v10 = v14;
+  }
+  if ( v10 )
+    sub_1400E5EB0(v10);
+  v15 = 0LL;
+  v11 = v16;
+  v16 = 0LL;
+  if ( v11 )
+  {
+    sub_1400E5EB0(v11);
+    v4 = v16;
+  }
+  if ( v4 )
+    sub_1400E5EB0(v4);
+  return a2;
+}
+```
+> 搜索字符串`world_loading_progress_scree`所在的函数，会找到多个，1.21.30是最下面的一个  
+> 如果反汇编后 往上能看到 类似 We failed to allocate %zu bytes. 的字符串，且不再有其他的字符串 就找对了  
+> 回到这个函数的虚表，往下再找 5 个虚函数就差不多是 getTopScreenName 了  
+
 // 第二种方法  
 搜索字符串 
 - `disconnectionScreen.connectionLost`
