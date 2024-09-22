@@ -409,7 +409,13 @@ LABEL_30:
   return sub_1426E73B0(v38);
 }
 ```
-// 第二种方法（未完成
+// 第二种方法
+搜索字符串 `disconnectionScreen.connectionLost`
+定位到函数开头之后 能看到 `off_144E3DB70` 而 ClientInstance::GetTopScreenName 函数的开头也能看到 `off_144E3DB70`
+复制 `off_144E3DB70`, 寻找函数，大概能找到20个左右，然后找伪C结构和上述函数差不多的即时ClientInstance::GetTopScreenName
+
+
+// 第三种方法（未完成
 `start_screen`
 在主界面 CE搜索此字符串，大概会有27个结果，但一般第一个结果的地址和其他地址的区别非常大
 这个地址就是关键地址 因为切换界面后，内容变化还能变回来的就这一个
