@@ -409,8 +409,14 @@ LABEL_30:
   return sub_1426E73B0(v38);
 }
 ```
-// 第二种方法
-搜索字符串 `disconnectionScreen.connectionLost`
+// 第二种方法  
+搜索字符串 
+- `disconnectionScreen.connectionLost`
+- `disconnectionScreen.badPacket`
+- `ClientSimTick`
+- `ServerRealTick`
+- `ClientRealTick`
+
 定位到函数开头之后 能看到 `off_144E3DB70` 而 ClientInstance::GetTopScreenName 函数的开头也能看到 `off_144E3DB70`
 复制 `off_144E3DB70`, 寻找函数，大概能找到20个左右，然后找伪C结构和上述函数差不多的即时ClientInstance::GetTopScreenName
 
