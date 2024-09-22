@@ -221,179 +221,192 @@ Minecraft.Windows.exe+244258 - C3                    - ret
 **结构: `(int)(ClientInstance*,std::string*)`**  
 `1.20.31`中的虚表位置: 141
 > 怎么找到这个函数：  
-以下是该函数的伪源码，从中搜索特征（其中` + 944) + 150000000i64 < `只出现一处，` ) + 150000000i64 < `出现两处） 
+以下是该函数的伪源码，从中搜索特征（其中` + 864) + 150000000LL <`只出现一处，`) + 150000000LL <`出现两处） 
 
 ```c
 //GetTopScreenName
-//----- (000000014138AF40) ----------------------------------------------------
-int __fastcall sub_14138AF40(__int64 a1, __int64 a2)
+//ClientInstance::GetTopScreenName
+__int64 __fastcall sub_141333620(__int64 a1, __int64 a2)
 {
   __int64 perf_frequency; // rbx
   __int64 perf_counter; // rax
-  __int64 v6; // rcx
-  __int64 v7; // rax
-  double v8; // xmm0_8
-  _OWORD *v9; // rbx
-  float v10; // xmm1_4
-  __int64 v11; // rax
-  _QWORD *v12; // r12
-  volatile signed __int32 *v13; // r13
-  __int64 v14; // rdi
-  __int64 v15; // rbp
-  __int64 v16; // rcx
-  float v17; // xmm0_4
-  __int64 v18; // rax
-  _OWORD *v19; // rcx
-  __int64 v20; // rax
-  __int64 v21; // rbx
-  __int64 v22; // rax
-  __int64 v23; // rdi
-  _QWORD *v24; // r14
+  __int64 v6; // rax
+  double v7; // xmm0_8
+  _OWORD *v8; // rbx
+  float v9; // xmm1_4
+  __int64 v10; // rax
+  _QWORD *v11; // r12
+  volatile signed __int32 *v12; // r13
+  __int64 v13; // rdi
+  __int64 v14; // rbp
+  __int64 v15; // rcx
+  float v16; // xmm0_4
+  __int64 v17; // rax
+  _OWORD *v18; // rcx
+  __int64 v19; // rax
+  _QWORD *v20; // rbx
+  bool v21; // al
+  __int64 v22; // rbx
+  __int64 v23; // rax
+  __int64 v24; // rdi
+  _QWORD *v25; // r14
   _QWORD *i; // rbx
-  __int64 v26; // r8
-  char v27; // al
-  _BYTE *v28; // rax
-  bool v29; // cl
-  bool v30; // al
-  __int64 v31; // rbx
-  __int64 v34[4]; // [rsp+38h] [rbp-80h] BYREF
-  char v35; // [rsp+58h] [rbp-60h]
-  __int64 v36; // [rsp+60h] [rbp-58h]
+  __int64 v27; // r8
+  char v28; // al
+  _BYTE *v29; // rax
+  bool v30; // cl
+  bool v31; // al
+  __int64 v32; // rbx
+  PSRWLOCK SRWLock[2]; // [rsp+28h] [rbp-B0h] BYREF
+  __int128 v36; // [rsp+38h] [rbp-A0h]
+  __int128 v37; // [rsp+48h] [rbp-90h]
+  _QWORD v38[4]; // [rsp+58h] [rbp-80h] BYREF
+  char v39; // [rsp+78h] [rbp-60h]
+  __int64 v40; // [rsp+80h] [rbp-58h]
 
-  v34[0] = 7i64;
-  v34[1] = (__int64)&off_14515E6E8;
-  v34[3] = 0i64;
-  v34[2] = 0i64;
+  v38[0] = 7LL;
+  v38[1] = &off_144E3DB70;
+  v38[3] = 0LL;
+  v38[2] = 0LL;
   perf_frequency = _Query_perf_frequency();
   perf_counter = _Query_perf_counter();
   if ( perf_frequency == 10000000 )
-  {
-    v7 = 100 * perf_counter;
-  }
+    v6 = 100 * perf_counter;
   else
-  {
-    v6 = 1000000000 * (perf_counter / perf_frequency);
-    v7 = v6 + 1000000000 * (perf_counter % perf_frequency) / perf_frequency;
-  }
-  v35 = 1;
-  v36 = v7;
-  v8 = sub_14014C4F0(v6);
-  v9 = (_OWORD *)(a1 + 2680);
-  v10 = v8 - *(double *)(a1 + 2672);
-  sub_140885E00(a1 + 2680, v10);
-  *(double *)(a1 + 2672) = v8;
-  v11 = *(_QWORD *)(a2 + 64);
+    v6 = 1000000000 * (perf_counter / perf_frequency) + 1000000000 * (perf_counter % perf_frequency) / perf_frequency;
+  v39 = 1;
+  v40 = v6;
+  v7 = sub_143E8A110();
+  v8 = (_OWORD *)(a1 + 2704);
+  v9 = v7 - *(double *)(a1 + 2696);
+  sub_1406F3EC0(a1 + 2704, v9);
+  *(double *)(a1 + 2696) = v7;
+  v37 = 0LL;
+  v10 = *(_QWORD *)(a2 + 64);
+  if ( v10 )
+    _InterlockedIncrement((volatile signed __int32 *)(v10 + 8));
+  v11 = *(_QWORD **)(a2 + 56);
+  *(_QWORD *)&v37 = v11;
+  v12 = *(volatile signed __int32 **)(a2 + 64);
+  *((_QWORD *)&v37 + 1) = v12;
   if ( v11 )
-    _InterlockedIncrement((volatile signed __int32 *)(v11 + 8));
-  v12 = *(_QWORD **)(a2 + 56);
-  v13 = *(volatile signed __int32 **)(a2 + 64);
-  if ( v12 )
   {
-    v14 = *(_QWORD *)(a1 + 488);
-    v15 = *(_QWORD *)(a1 + 496);
-    if ( v14 != v15 )
+    v13 = *(_QWORD *)(a1 + 512);
+    v14 = *(_QWORD *)(a1 + 520);
+    if ( v13 != v14 )
     {
       do
       {
-        sub_140AB9BA0((__int64 *)(v14 + 8));
-        v14 += 32i64;
+        sub_140A48180((__int64 *)(v13 + 8));
+        v13 += 32LL;
       }
-      while ( v14 != v15 );
-      *(_QWORD *)(a1 + 496) = *(_QWORD *)(a1 + 488);
+      while ( v13 != v14 );
+      *(_QWORD *)(a1 + 520) = *(_QWORD *)(a1 + 512);
     }
-    *(_DWORD *)(a2 + 132) = *(_DWORD *)(a1 + 1508);
-    *(_DWORD *)(a2 + 136) = *(_DWORD *)(a1 + 1512);
-    *(_DWORD *)(a2 + 140) = *(_DWORD *)(a1 + 1516);
-    *(_DWORD *)(a2 + 120) = *(_DWORD *)(a1 + 1520);
-    *(_DWORD *)(a2 + 124) = *(_DWORD *)(a1 + 1524);
-    *(_DWORD *)(a2 + 128) = *(_DWORD *)(a1 + 1528);
-    *(_OWORD *)(a2 + 144) = xmmword_1455072D8;
-    *(_QWORD *)(a2 + 160) = qword_1455072E8;
-    v16 = *(_QWORD *)(a1 + 440);
-    if ( v16 < 0 )
+    *(_QWORD *)(a2 + 172) = *(_QWORD *)(a1 + 1532);
+    *(_DWORD *)(a2 + 180) = *(_DWORD *)(a1 + 1540);
+    *(_QWORD *)(a2 + 160) = *(_QWORD *)(a1 + 1544);
+    *(_DWORD *)(a2 + 168) = *(_DWORD *)(a1 + 1552);
+    *(_OWORD *)(a2 + 184) = xmmword_145A66928;
+    *(_QWORD *)(a2 + 200) = qword_145A66938;
+    v15 = *(_QWORD *)(a1 + 464);
+    if ( v15 < 0 )
     {
-      v18 = *(_QWORD *)(a1 + 440) & 1i64 | ((unsigned __int64)v16 >> 1);
-      v17 = (float)(int)v18 + (float)(int)v18;
+      v17 = *(_QWORD *)(a1 + 464) & 1LL | ((unsigned __int64)v15 >> 1);
+      v16 = (float)(int)v17 + (float)(int)v17;
     }
     else
     {
-      v17 = (float)(int)v16;
+      v16 = (float)(int)v15;
     }
-    *(float *)(a2 + 8) = v17;
-    v19 = (_OWORD *)(a2 + 176);
-    v20 = 3i64;
+    *(float *)(a2 + 8) = v16;
+    v18 = (_OWORD *)(a2 + 224);
+    v19 = 3LL;
     do
     {
-      *v19 = *v9;
-      v19[1] = v9[1];
-      v19[2] = v9[2];
-      v19[3] = v9[3];
-      v19[4] = v9[4];
-      v19[5] = v9[5];
-      v19[6] = v9[6];
-      v19 += 8;
-      *(v19 - 1) = v9[7];
-      v9 += 8;
-      --v20;
+      *v18 = *v8;
+      v18[1] = v8[1];
+      v18[2] = v8[2];
+      v18[3] = v8[3];
+      v18[4] = v8[4];
+      v18[5] = v8[5];
+      v18[6] = v8[6];
+      v18 += 8;
+      *(v18 - 1) = v8[7];
+      v8 += 8;
+      --v19;
     }
-    while ( v20 );
-    *v19 = *v9;
-    v19[1] = v9[1];
-    v19[2] = v9[2];
-    v19[3] = v9[3];
-    v19[4] = v9[4];
-    v19[5] = v9[5];
-    *((_QWORD *)v19 + 12) = *((_QWORD *)v9 + 12);
-    *(_QWORD *)(a2 + 16) = a1 + 488;
-    v21 = _Query_perf_frequency();
-    v22 = _Query_perf_counter();
-    if ( v21 == 10000000 )
-      v23 = 100 * v22;
+    while ( v19 );
+    *v18 = *v8;
+    v18[1] = v8[1];
+    v18[2] = v8[2];
+    v18[3] = v8[3];
+    v18[4] = v8[4];
+    v18[5] = v8[5];
+    *((_QWORD *)v18 + 12) = *((_QWORD *)v8 + 12);
+    *(_QWORD *)(a2 + 16) = a1 + 512;
+    *(_OWORD *)SRWLock = 0LL;
+    v36 = 0LL;
+    sub_1401ABA30((__int64)SRWLock);
+    v20 = (_QWORD *)v36;
+    v21 = (_QWORD)v36
+       && *(_QWORD *)v36
+       && (*(unsigned __int8 (__fastcall **)(_QWORD))(**(_QWORD **)v36 + 8LL))(*(_QWORD *)v36)
+       && (*(unsigned __int8 (__fastcall **)(_QWORD))(*(_QWORD *)*v20 + 432LL))(*v20);
+    *(_BYTE *)(a2 + 216) = v21;
+    v22 = _Query_perf_frequency();
+    v23 = _Query_perf_counter();
+    if ( v22 == 10000000 )
+      v24 = 100 * v23;
     else
-      v23 = 1000000000 * (v22 % v21) / v21 + 1000000000 * (v22 / v21);
-    v24 = *(_QWORD **)(a1 + 432);
-    for ( i = (_QWORD *)*v24; i != v24; i = (_QWORD *)*i )
+      v24 = 1000000000 * (v23 % v22) / v22 + 1000000000 * (v23 / v22);
+    v25 = *(_QWORD **)(a1 + 456);
+    for ( i = (_QWORD *)*v25; i != v25; i = (_QWORD *)*i )
     {
-      v26 = i[8];
-      if ( v26 )
+      v27 = i[8];
+      if ( v27 )
       {
-        v27 = *(_BYTE *)(v26 + 936);
-        if ( v27 )
+        v28 = *(_BYTE *)(v27 + 856);
+        if ( v28 )
         {
-          if ( v27 == 1 )
-            goto LABEL_24;
+          if ( v28 == 1 )
+            goto LABEL_30;
         }
-        else if ( *(_QWORD *)(v26 + 944) + 150000000i64 < v23 )
+        else if ( *(_QWORD *)(v27 + 864) + 150000000LL < v24 )
         {
-          *(_BYTE *)(v26 + 936) = 1;
-LABEL_24:
-          *(_WORD *)(a2 + 173) = 257;
-          *(_BYTE *)(a2 + 172) = 1;
-          v28 = (_BYTE *)(v26 + 986);
-          v29 = *(_BYTE *)(v26 + 985) || *v28;
-          *(_BYTE *)(a2 + 173) = v29;
-          *(_BYTE *)(a2 + 174) = v29;
-          v30 = *(_BYTE *)(v26 + 985) || *(_BYTE *)(v26 + 987) || *v28;
-          *(_BYTE *)(a2 + 174) = v30;
-          sub_1407F31B0(v12, (float *)a2, (__int64 **)v26, 0);
+          *(_BYTE *)(v27 + 856) = 1;
+LABEL_30:
+          *(_WORD *)(a2 + 213) = 257;
+          *(_BYTE *)(a2 + 212) = 1;
+          v29 = (_BYTE *)(v27 + 935);
+          v30 = *(_BYTE *)(v27 + 934) || *v29;
+          *(_BYTE *)(a2 + 213) = v30;
+          *(_BYTE *)(a2 + 214) = v30;
+          v31 = *(_BYTE *)(v27 + 934) || *(_BYTE *)(v27 + 936) || *v29;
+          *(_BYTE *)(a2 + 214) = v31;
+          sub_14083B690(v11, (float *)a2, v27, 0);
         }
       }
     }
-    v31 = *(_QWORD *)(*(_QWORD *)(a2 + 40) + 24i64);
-    *(_BYTE *)(v31 + 120) = 1;
-    sub_1413A1C90(
-      (_QWORD *)(v31 + 64),
-      *(_QWORD *)(*(_QWORD *)(v31 + 72)
-                + 8 * ((*(_QWORD *)(v31 + 88) + *(_QWORD *)(v31 + 96) - 1i64) & (*(_QWORD *)(v31 + 80) - 1i64))));
-    *(_BYTE *)(v31 + 120) = 1;
-    if ( *(_BYTE *)(v31 + 112) && (unsigned __int64)(*(_QWORD *)(v31 + 96) - 1i64) <= *(_QWORD *)(v31 + 104) )
-      *(_BYTE *)(v31 + 112) = 0;
-    if ( (*(_QWORD *)(v31 + 96))-- == 1i64 )
-      *(_QWORD *)(v31 + 88) = 0i64;
+    v32 = *(_QWORD *)(*(_QWORD *)(a2 + 40) + 24LL);
+    *(_BYTE *)(v32 + 120) = 1;
+    sub_14391FDF0(
+      (_QWORD *)(v32 + 64),
+      *(_QWORD *)(*(_QWORD *)(v32 + 72)
+                + 8 * ((*(_QWORD *)(v32 + 88) + *(_QWORD *)(v32 + 96) - 1LL) & (*(_QWORD *)(v32 + 80) - 1LL))));
+    *(_BYTE *)(v32 + 120) = 1;
+    if ( *(_BYTE *)(v32 + 112) && (unsigned __int64)(*(_QWORD *)(v32 + 96) - 1LL) <= *(_QWORD *)(v32 + 104) )
+      *(_BYTE *)(v32 + 112) = 0;
+    if ( (*(_QWORD *)(v32 + 96))-- == 1LL )
+      *(_QWORD *)(v32 + 88) = 0LL;
+    if ( *((_QWORD *)&v36 + 1) )
+      sub_1400E93C0(*((volatile signed __int32 **)&v36 + 1));
+    if ( LOBYTE(SRWLock[1]) )
+      sub_143F4AFA0(SRWLock[0]);
   }
-  if ( v13 )
-    sub_1400CF9E0(v13);
-  return sub_14229FE90(v34);
+  if ( v12 )
+    sub_1400E93C0(v12);
+  return sub_1426E73B0(v38);
 }
 ```
 // 第二种方法（未完成
